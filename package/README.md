@@ -26,6 +26,8 @@ A client-side Valheim mod that makes chopping fallen logs a matter of aim. When 
 
 **r2modman / Thunderstore Mod Manager:** install from Thunderstore. To install a downloaded zip instead, go to Settings → *Import local mod*.
 
+**Nexus Mods / Vortex:** also on [Nexus Mods](https://www.nexusmods.com/valheim/mods/4896).
+
 **Manual:**
 1. Extract the zip.
 2. Copy the `plugins/TreeWeakSpots` folder into `Valheim/BepInEx/plugins/`.
@@ -90,6 +92,8 @@ Mod client-side para Valheim que transforma o corte de troncos caídos numa ques
 ### Instalação
 
 **r2modman / Thunderstore Mod Manager:** instale pelo Thunderstore. Para instalar um zip baixado, use Configurações → *Import local mod*.
+
+**Nexus Mods / Vortex:** também está no [Nexus Mods](https://www.nexusmods.com/valheim/mods/4896).
 
 **À mão:**
 1. Extraia o zip.
