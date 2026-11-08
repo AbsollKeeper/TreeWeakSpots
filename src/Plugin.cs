@@ -15,7 +15,7 @@ namespace TreeWeakSpots
     {
         public const string GUID = "felih.TreeWeakSpots";
         public const string NAME = "Tree Weak Spots";
-        public const string VERSION = "0.9.1";
+        public const string VERSION = "0.9.2";
 
         public static ManualLogSource Log;
 
@@ -35,6 +35,7 @@ namespace TreeWeakSpots
         public static ConfigEntry<float> CritNumberScale;
         public static ConfigEntry<bool> SledgeSwing;
         public static ConfigEntry<string> SwingSource;
+        public static ConfigEntry<float> SwingSpeed;
         public static ConfigEntry<bool> BlockComboChopping;
         public static ConfigEntry<bool> DebugLog;
 
@@ -110,6 +111,9 @@ namespace TreeWeakSpots
                 "Everywhere else (standing trees, combat) the axe works as usual.");
             SwingSource = Config.Bind("4 - Swing", "SwingSource", "SledgeStagbreaker",
                 "Name of the item the swing animation is copied from (default: the Stagbreaker sledge).");
+            SwingSpeed = Config.Bind("4 - Swing", "SwingSpeed", 1.3f,
+                new ConfigDescription("Speed of the overhead strike on fallen logs (1 = the sledge's own speed, 1.3 = 30% faster). " +
+                    "Each swing still costs the same stamina.", new AcceptableValueRange<float>(1f, 2f)));
 
             BlockComboChopping = Config.Bind("4 - Swing", "ComboChoppingStandingTreesOnly", true,
                 "With the ComboChopping mod installed, it keeps working on standing trees but no longer changes " +
@@ -215,13 +219,79 @@ namespace TreeWeakSpots
             }
         }
 
-        private static void Postfix(Saved __state)
+        private static void Postfix(Humanoid __instance, Saved __state, bool __result)
         {
+            if (__result && __instance == Player.m_localPlayer)
+            {
+                if (__state != null) SwingSpeedPatch.Begin((Player)__instance);
+                else SwingSpeedPatch.End();
+            }
             if (__state == null) return;
             __state.Attack.m_attackAnimation = __state.Animation;
             __state.Attack.m_attackChainLevels = __state.Chain;
             __state.Attack.m_attackRandomAnimations = __state.Random;
             __state.Attack.m_attackType = __state.Type;
+        }
+    }
+
+    /// Speeds up the overhead strike. The game drives attack speed through the animator: animation
+    /// events set its speed during the swing and it goes back to 1 once the attack ends. While one of
+    /// our strikes is playing, every speed the game sets is multiplied by SwingSpeed.
+    [HarmonyPatch]
+    internal static class SwingSpeedPatch
+    {
+        private static readonly System.Reflection.FieldInfo AnimatorField = AccessTools.Field(typeof(CharacterAnimEvent), "m_animator");
+        private static readonly System.Reflection.FieldInfo CharacterField = AccessTools.Field(typeof(CharacterAnimEvent), "m_character");
+        private static bool _active;
+
+        private static Animator AnimatorOf(CharacterAnimEvent ev)
+        {
+            return AnimatorField != null ? AnimatorField.GetValue(ev) as Animator : null;
+        }
+
+        internal static void Begin(Player p)
+        {
+            float f = Plugin.SwingSpeed.Value;
+            if (f <= 1.001f) { _active = false; return; }
+            CharacterAnimEvent ev = p.GetComponentInChildren<CharacterAnimEvent>();
+            Animator a = ev != null ? AnimatorOf(ev) : null;
+            if (a == null) return;
+            if (!_active)
+            {
+                a.speed = a.speed * f;
+                if (Plugin.DebugLog.Value) Plugin.Log.LogInfo("Swing speed x" + f.ToString("0.00") + " (animator " + a.speed.ToString("0.00") + ")");
+            }
+            _active = true;
+        }
+
+        internal static void End()
+        {
+            _active = false;
+        }
+
+        private static bool Mine(CharacterAnimEvent ev)
+        {
+            return CharacterField != null && Player.m_localPlayer != null
+                && (Character)CharacterField.GetValue(ev) == Player.m_localPlayer;
+        }
+
+        [HarmonyPatch(typeof(CharacterAnimEvent), "Speed")]
+        [HarmonyPostfix]
+        private static void EventSpeed(CharacterAnimEvent __instance)
+        {
+            if (!_active || !Mine(__instance)) return;
+            Animator a = AnimatorOf(__instance);
+            if (a != null) a.speed = a.speed * Plugin.SwingSpeed.Value;
+        }
+
+        // Once the strike is over the game puts the animator back to 1 on its own; just stop boosting.
+        [HarmonyPatch(typeof(CharacterAnimEvent), "CustomFixedUpdate")]
+        [HarmonyPostfix]
+        private static void AfterUpdate(CharacterAnimEvent __instance)
+        {
+            if (!_active || !Mine(__instance)) return;
+            Character c = (Character)CharacterField.GetValue(__instance);
+            if (!c.InAttack()) _active = false;
         }
     }
 

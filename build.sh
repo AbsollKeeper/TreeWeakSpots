@@ -12,7 +12,7 @@ mkdir -p bin
 "$CSC" -noconfig -nologo -nostdlib -optimize+ -codepage:65001 \
   -target:library -out:bin/TreeWeakSpots.dll \
   -r:"$MW/mscorlib.dll" -r:"$MW/netstandard.dll" -r:"$MW/System.dll" -r:"$MW/System.Core.dll" \
-  -r:"$MW/UnityEngine.dll" -r:"$MW/UnityEngine.CoreModule.dll" -r:"$MW/UnityEngine.PhysicsModule.dll" \
+  -r:"$MW/UnityEngine.dll" -r:"$MW/UnityEngine.CoreModule.dll" -r:"$MW/UnityEngine.AnimationModule.dll" -r:"$MW/UnityEngine.PhysicsModule.dll" \
   -r:"$MW/UnityEngine.AudioModule.dll" -r:"$MW/UnityEngine.UnityWebRequestModule.dll" \
   -r:"$MW/UnityEngine.UnityWebRequestAudioModule.dll" \
   -r:"$MW/assembly_valheim.dll" -r:"$MW/assembly_utils.dll" -r:"$MW/SoftReferenceableAssets.dll" \

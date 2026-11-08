@@ -15,7 +15,7 @@ A client-side Valheim mod that makes chopping fallen logs a matter of aim. When 
 - **Client-side only:** the server and other players do **not** need the mod.
 - **Fallen logs only.** Standing trees, stumps and everything else work as usual.
 - The band fades in, pulses, fades out and moves to another part of the log every few seconds. It follows the log if it rolls.
-- **Overhead swing:** every axe swing aimed at a fallen log uses the sledgehammer's overhead strike. Other players see it too, since the animation is part of the game.
+- **Overhead swing:** every axe swing aimed at a fallen log uses the sledgehammer's overhead strike, 30% faster than the sledge. Other players see it too, since the animation is part of the game.
 - Needs a free off hand: with a shield, torch or any other item in the off hand, the mod stays off. Two-handed axes always work.
 
 ### Requirements
@@ -58,6 +58,7 @@ Press **F1** in game (requires Configuration Manager) or edit `BepInEx/config/fe
 | CritNumberSize | 2 | Size of the crit damage number (2 = double, 1 = unchanged). |
 | SledgeSwing | on | Overhead sledge swing on fallen logs. |
 | SwingSource | SledgeStagbreaker | Item the swing animation is copied from. |
+| SwingSpeed | 1.3 | Speed of the overhead strike (1 = the sledge's own speed). Same stamina per swing. |
 | ComboChoppingStandingTreesOnly | on | With ComboChopping installed, it keeps working on standing trees but stops touching fallen logs. |
 
 ### Custom sound
@@ -82,7 +83,7 @@ Mod client-side para Valheim que transforma o corte de troncos caídos numa ques
 - **Só no seu jogo:** o servidor e os outros jogadores **não** precisam ter o mod.
 - **Só em troncos caídos.** Árvores em pé, tocos e o resto continuam normais.
 - A faixa surge com fade, pulsa, some e muda para outro ponto do tronco a cada poucos segundos. Ela acompanha o tronco se ele rolar.
-- **Golpe de cima para baixo:** todo golpe de machado mirado num tronco caído usa a martelada da marreta. Os outros jogadores também veem o golpe, porque a animação já existe no jogo.
+- **Golpe de cima para baixo:** todo golpe de machado mirado num tronco caído usa a martelada da marreta, 30% mais rápida que a da marreta. Os outros jogadores também veem o golpe, porque a animação já existe no jogo.
 - Precisa da mão secundária livre: com escudo, tocha ou outro item nela, o mod fica desligado. Machados de duas mãos sempre funcionam.
 
 ### Requisitos
@@ -125,6 +126,7 @@ Aperte **F1** no jogo (precisa do Configuration Manager) ou edite `BepInEx/confi
 | CritNumberSize | 2 | Tamanho do número de dano do crítico (2 = o dobro, 1 = sem mudança). |
 | SledgeSwing | ligado | Martelada de cima para baixo nos troncos caídos. |
 | SwingSource | SledgeStagbreaker | Item de onde a animação do golpe é copiada. |
+| SwingSpeed | 1,3 | Velocidade da martelada (1 = a velocidade da própria marreta). Mesma stamina por golpe. |
 | ComboChoppingStandingTreesOnly | ligado | Com o ComboChopping instalado, ele continua nas árvores em pé, mas não mexe nos troncos caídos. |
 
 ### Som próprio

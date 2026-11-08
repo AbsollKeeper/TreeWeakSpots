@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.2
+- The overhead strike on fallen logs is 30% faster (new option SwingSpeed, 1 to 2). Each swing still costs the same stamina. / A martelada nos troncos caídos ficou 30% mais rápida (nova opção SwingSpeed, de 1 a 2). Cada golpe continua gastando a mesma stamina.
+
 ## 0.9.1
 - New screenshots on the mod page. / Prints novas na página do mod.
 
