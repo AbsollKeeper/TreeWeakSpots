@@ -2,9 +2,9 @@
 
 **[English](#english) · [Português](#português)**
 
-![Glowing band on a fallen log](https://raw.githubusercontent.com/Felihens/TreeWeakSpots/main/docs/screenshots/1-faixa.png)
+![Glowing band on a fallen log](https://raw.githubusercontent.com/AbsollKeeper/TreeWeakSpots/main/docs/screenshots/1-faixa.png)
 
-![Chopping on the band](https://raw.githubusercontent.com/Felihens/TreeWeakSpots/main/docs/screenshots/2-faixa.png)
+![Chopping on the band](https://raw.githubusercontent.com/AbsollKeeper/TreeWeakSpots/main/docs/screenshots/2-faixa.png)
 
 ---
 
@@ -67,7 +67,7 @@ Drop `.wav` or `.ogg` files into `BepInEx/plugins/TreeWeakSpots/SFX`. With `Crit
 
 ### Bugs & suggestions
 
-Found a bug or have an idea? Open an [issue](https://github.com/Felihens/TreeWeakSpots/issues) or start a [discussion](https://github.com/Felihens/TreeWeakSpots/discussions) on GitHub.
+Found a bug or have an idea? Open an [issue](https://github.com/AbsollKeeper/TreeWeakSpots/issues) or start a [discussion](https://github.com/AbsollKeeper/TreeWeakSpots/discussions) on GitHub.
 
 ### Notes
 
@@ -135,7 +135,7 @@ Coloque arquivos `.wav` ou `.ogg` na pasta `BepInEx/plugins/TreeWeakSpots/SFX`. 
 
 ### Bugs e sugestões
 
-Achou um bug ou tem uma ideia? Abra uma [issue](https://github.com/Felihens/TreeWeakSpots/issues) ou comece uma [discussão](https://github.com/Felihens/TreeWeakSpots/discussions) no GitHub.
+Achou um bug ou tem uma ideia? Abra uma [issue](https://github.com/AbsollKeeper/TreeWeakSpots/issues) ou comece uma [discussão](https://github.com/AbsollKeeper/TreeWeakSpots/discussions) no GitHub.
 
 ### Observações
 

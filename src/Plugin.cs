@@ -15,7 +15,7 @@ namespace TreeWeakSpots
     {
         public const string GUID = "felih.TreeWeakSpots";
         public const string NAME = "Tree Weak Spots";
-        public const string VERSION = "0.9.2";
+        public const string VERSION = "0.9.3";
 
         public static ManualLogSource Log;
 

@@ -7,9 +7,9 @@ Mod para Valheim (BepInEx, client-side): uma faixa de luz contorna os troncos ca
 For players, see [package/README.md](package/README.md). That file is also the Thunderstore page.
 Para jogadores, veja [package/README.md](package/README.md).
 
-Download: [Thunderstore](https://thunderstore.io/c/valheim/p/DJAventuras/TreeWeakSpots/) · [Nexus Mods](https://www.nexusmods.com/valheim/mods/4896) · [GitHub Releases](https://github.com/Felihens/TreeWeakSpots/releases)
+Download: [Thunderstore](https://thunderstore.io/c/valheim/p/DJAventuras/TreeWeakSpots/) · [Nexus Mods](https://www.nexusmods.com/valheim/mods/4896) · [GitHub Releases](https://github.com/AbsollKeeper/TreeWeakSpots/releases)
 
-Sister mod / mod irmão: [Ore Weak Spots](https://github.com/Felihens/OreWeakSpots).
+Sister mod / mod irmão: [Ore Weak Spots](https://github.com/AbsollKeeper/OreWeakSpots).
 
 ## Project layout
 

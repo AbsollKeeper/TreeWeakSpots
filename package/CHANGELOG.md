@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.3
+
+- New icon. / Ícone novo.
+- Author is now Absoll, and the GitHub links moved to github.com/AbsollKeeper (the old ones still redirect). / O autor agora é Absoll, e os links do GitHub foram para github.com/AbsollKeeper (os antigos ainda redirecionam).
+- No changes in the game. / Nada muda no jogo.
+
 ## 0.9.2
 - The overhead strike on fallen logs is 30% faster (new option SwingSpeed, 1 to 2). Each swing still costs the same stamina. / A martelada nos troncos caídos ficou 30% mais rápida (nova opção SwingSpeed, de 1 a 2). Cada golpe continua gastando a mesma stamina.
 
